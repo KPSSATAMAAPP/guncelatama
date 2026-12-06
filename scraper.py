@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Kamu Atama ve İlan Takip Botu
+Kamu Atama ve İlan Takip Botu & Yerel Uygulama Sunucusu
 Kaynaklar:
   - https://kamuilan.sbb.gov.tr/
   - https://www.resmigazete.gov.tr/
@@ -12,16 +12,27 @@ Kaynaklar:
   - Gerekli sertifikalar (Bilgisayar, SRC, Özel Güvenlik, Hijyen, YDS vb.)
   - Gerekli ehliyet sınıfı (A, B, C, CE, D, DE vb.)
   - Tecrübe / deneyim şartları (yıl ve detay)
+
+Kullanım:
+  1) GitHub Actions / Tek seferlik veri çekimi:
+       python scraper.py
+  2) Bilgisayarınızda (Türkiye IP'si ile engelsiz) doğrudan tarayıcıda açmak için:
+       python scraper.py --app
 """
 
 import hashlib
+import http.server
 import json
 import re
+import socketserver
+import sys
+import threading
 import time
+import webbrowser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, quote_plus, unquote, urljoin, urlparse
 
 import requests
 import urllib3
@@ -44,8 +55,10 @@ HEADERS = {
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/131.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Connection": "keep-alive",
+    "Upgrade-Insecure-Requests": "1",
 }
 
 RG_KEYWORDS = (
@@ -55,7 +68,7 @@ RG_KEYWORDS = (
     "mühendis", "muhendis", "tekniker", "büro personeli", "destek personeli",
     "avukat", "hemşire", "hemsire", "sağlık personeli", "giriş sınavı",
     "atama", "kadro", "istihdam", "araştırma görevlisi",
-    "koruma ve güvenlik", "zabıt katibi", "mübaşir", "infaz", "şoför"
+    "koruma ve güvenlik", "zabıt katibi", "mübaşir", "infaz", "şoför", "alım ilanı"
 )
 
 RG_EXCLUDE = (
@@ -181,7 +194,7 @@ def extract_conditions(title: str, detail: str, institution: str) -> Dict[str, A
     full = f"{title}\n{institution}\n{detail}"
     low = tr_lower(full)
 
-    # 1. Öğrenim düzeyi (Ortaöğretim, Ön Lisans, Lisans)
+    # 1. Öğrenim düzeyi
     education = []
     if re.search(r"ortaöğretim|\blise\b|lise\s+mezun|p94", low):
         education.append("ortaogretim")
@@ -278,21 +291,6 @@ def extract_conditions(title: str, detail: str, institution: str) -> Dict[str, A
     else:
         exp_summary = "Tecrübe Şartı Yok"
 
-    # Ek bilgiler: Yaş, Kontenjan, Şehir, Mülakat
-    max_age = None
-    age_m = re.search(r"(\d{2})\s*yaşını\s*doldurmamış|en\s+fazla\s+(\d{2})\s*yaş|(\d{2})\s*yaş\s*sınır", low)
-    if age_m:
-        for grp in age_m.groups():
-            if grp and 20 <= int(grp) <= 50:
-                max_age = int(grp)
-                break
-
-    quota_m = re.search(
-        r"\b(\d{1,5})\s*(?:adet\s+)?(?:sözleşmeli\s+|daimi\s+|sürekli\s+)?(?:personel|memur|işçi|kadro|kişi|uzman|mühendis|hemşire|büro|destek|şoför)",
-        low,
-    )
-    quota = int(quota_m.group(1)) if quota_m else None
-
     cities = []
     for city in TURKISH_CITIES:
         c_low = tr_lower(city)
@@ -302,9 +300,6 @@ def extract_conditions(title: str, detail: str, institution: str) -> Dict[str, A
         cities.append("Türkiye Geneli")
     if not cities:
         cities.append("Belirtilmemiş")
-
-    has_interview = bool(re.search(r"mülakat|sözlü\s+sınav|uygulamalı\s+sınav", low))
-    no_interview = bool(re.search(r"mülakatsız|sözlü\s+sınav\s+yapılmaksızın", low)) or (not has_interview)
 
     return {
         "education": education,
@@ -320,10 +315,7 @@ def extract_conditions(title: str, detail: str, institution: str) -> Dict[str, A
         "experienceYears": exp_years,
         "requiresExperience": requires_experience,
         "experienceSummary": exp_summary,
-        "maxAge": max_age,
-        "quota": quota,
         "cities": cities[:6],
-        "noInterview": no_interview,
     }
 
 
@@ -366,7 +358,7 @@ def build_record(
     }
 
 
-def fetch_html(url: str, timeout: int = 16) -> str:
+def fetch_html(url: str, timeout: int = 12) -> str:
     resp = requests.get(url, headers=HEADERS, timeout=timeout, verify=False)
     resp.raise_for_status()
     if "charset=" not in resp.headers.get("content-type", "").lower():
@@ -401,7 +393,7 @@ def fetch_detail_text(url: str) -> str:
     if url.lower().endswith(".pdf"):
         return "Bu ilan resmi PDF formatındadır. Tüm belge ve özel şartları görmek için orijinal ilanı açabilirsiniz."
     try:
-        text = extract_clean_body_text(fetch_html(url, timeout=14))
+        text = extract_clean_body_text(fetch_html(url, timeout=10))
         return text if len(text) > 40 else ""
     except Exception:
         return ""
@@ -434,7 +426,7 @@ def parse_resmi_gazete_html(html_str: str, page_url: str, fetch_details: bool = 
         if full_url in seen:
             continue
         seen.add(full_url)
-        detail = fetch_detail_text(full_url) if (fetch_details and len(items) < 12) else title
+        detail = fetch_detail_text(full_url) if (fetch_details and len(items) < 10) else title
         items.append(
             build_record(
                 source="resmigazete",
@@ -473,7 +465,7 @@ def parse_sbb_html(html_str: str, base_url: str = "https://kamuilan.sbb.gov.tr/"
             container = container.getparent()
         row_text = clean_text(" ".join(container.itertext())) if container is not None else title
         dates = extract_dates(row_text)
-        detail = fetch_detail_text(full_url) if (fetch_details and len(items) < 12) else row_text
+        detail = fetch_detail_text(full_url) if (fetch_details and len(items) < 10) else row_text
         items.append(
             build_record(
                 source="kamuilan",
@@ -585,41 +577,139 @@ def parse_kariyer_html(html_str: str, base_url: str = "https://kariyerkapisi.gov
     return items
 
 
-def scrape_resmi_gazete(diag: Dict[str, Any]) -> List[Dict[str, Any]]:
-    t0 = time.perf_counter()
+def fallback_web_index_search(source: str, source_name: str, domain: str, query_terms: str, max_items: int = 12) -> List[Dict[str, Any]]:
+    """
+    GitHub Actions ABD sunucularından .gov.tr IP engeli (403/Timeout) alındığında,
+    ilgili resmi sitenin kamuya açık arama indeksinden ilan başlık ve özetlerini çeker.
+    """
+    items: List[Dict[str, Any]] = []
+    seen = set()
+    q = quote_plus(f"site:{domain} {query_terms}")
+
+    # 1. DuckDuckGo HTML Lite
+    try:
+        resp = requests.get(
+            f"https://html.duckduckgo.com/html/?q={q}",
+            headers={"User-Agent": HEADERS["User-Agent"], "Accept-Language": "tr-TR,tr;q=0.9"},
+            timeout=14,
+        )
+        if resp.status_code == 200 and resp.text:
+            doc = lxml_html.fromstring(resp.text)
+            for res in doc.xpath("//div[contains(@class,'result')]"):
+                a_nodes = res.xpath(".//a[contains(@class,'result__a')]")
+                if not a_nodes:
+                    continue
+                title = clean_text(" ".join(a_nodes[0].itertext()))
+                raw_href = a_nodes[0].get("href") or ""
+                if "uddg=" in raw_href:
+                    qs = parse_qs(urlparse(raw_href).query)
+                    href = unquote(qs.get("uddg", [raw_href])[0])
+                else:
+                    href = raw_href
+                if domain not in href or len(title) < 10:
+                    continue
+                low_t = tr_lower(title)
+                if any(ex in low_t for ex in RG_EXCLUDE):
+                    continue
+                snip_nodes = res.xpath(".//*[contains(@class,'result__snippet')]")
+                snippet = clean_text(" ".join(snip_nodes[0].itertext())) if snip_nodes else title
+                if href in seen:
+                    continue
+                seen.add(href)
+                items.append(
+                    build_record(
+                        source=source,
+                        source_name=source_name,
+                        title=title,
+                        url=href,
+                        detail=f"{title}\n\n{snippet}",
+                    )
+                )
+                if len(items) >= max_items:
+                    break
+    except Exception as e:
+        print(f"Yedek arama uyarı ({domain}): {e}")
+
+    # 2. Bing RSS fallback
+    if len(items) < 4:
+        try:
+            rss_resp = requests.get(
+                f"https://www.bing.com/search?q={q}&format=rss",
+                headers={"User-Agent": HEADERS["User-Agent"]},
+                timeout=14,
+            )
+            if rss_resp.status_code == 200 and "<item>" in rss_resp.text:
+                xml_doc = lxml_html.fromstring(rss_resp.content)
+                for node in xml_doc.xpath("//item"):
+                    t_list = node.xpath("./title/text()")
+                    l_list = node.xpath("./link/text()")
+                    d_list = node.xpath("./description/text()")
+                    title = clean_text(t_list[0]) if t_list else ""
+                    href = clean_text(l_list[0]) if l_list else ""
+                    desc = clean_text(d_list[0]) if d_list else title
+                    if domain not in href or len(title) < 10 or href in seen:
+                        continue
+                    if any(ex in tr_lower(title) for ex in RG_EXCLUDE):
+                        continue
+                    seen.add(href)
+                    items.append(
+                        build_record(
+                            source=source,
+                            source_name=source_name,
+                            title=title,
+                            url=href,
+                            detail=f"{title}\n\n{desc}",
+                        )
+                    )
+                    if len(items) >= max_items:
+                        break
+        except Exception as e:
+            print(f"Bing RSS yedek uyarı ({domain}): {e}")
+
+    return items
+
+
+def scrape_all_sources() -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    diag: Dict[str, Any] = {}
     today = datetime.now(TR_TZ)
-    urls = ["https://www.resmigazete.gov.tr/"]
+
+    # --- 1. RESMİ GAZETE ---
+    t0 = time.perf_counter()
+    rg_items: List[Dict[str, Any]] = []
+    rg_urls = ["https://www.resmigazete.gov.tr/"]
     for delta in range(0, 3):
         d = today - timedelta(days=delta)
-        urls.append(
+        rg_urls.append(
             f"https://www.resmigazete.gov.tr/ilanlar/eskiilanlar/{d.year}/{d.month:02d}/{d.strftime('%Y%m%d')}-4.htm"
         )
-    all_items: List[Dict[str, Any]] = []
-    seen = set()
-    for u in urls:
+    seen_rg = set()
+    for u in rg_urls:
         try:
-            for it in parse_resmi_gazete_html(fetch_html(u, timeout=15), u, fetch_details=True, max_items=15):
-                if it["id"] not in seen:
-                    seen.add(it["id"])
-                    all_items.append(it)
+            for it in parse_resmi_gazete_html(fetch_html(u, timeout=10), u, fetch_details=True, max_items=15):
+                if it["id"] not in seen_rg:
+                    seen_rg.add(it["id"])
+                    rg_items.append(it)
         except Exception as e:
             print(f"Resmi Gazete uyarı ({u}): {e}")
-    diag["resmigazete"] = {"count": len(all_items), "ms": int((time.perf_counter() - t0) * 1000)}
-    return all_items[:25]
 
+    if not rg_items:
+        rg_items = fallback_web_index_search(
+            "resmigazete", "Resmi Gazete", "resmigazete.gov.tr", "personel alımı KPSS memur sözleşmeli 2026"
+        )
+    diag["resmigazete"] = {"count": len(rg_items), "ms": int((time.perf_counter() - t0) * 1000)}
 
-def scrape_sbb_and_kariyer(diag: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    # --- 2. SBB KAMU İLAN ---
+    t1 = time.perf_counter()
     sbb_items: List[Dict[str, Any]] = []
-    kk_items: List[Dict[str, Any]] = []
-
-    t_sbb = time.perf_counter()
     try:
-        sbb_items = parse_sbb_html(fetch_html("https://kamuilan.sbb.gov.tr/", timeout=15), fetch_details=True, max_items=25)
+        sbb_items = parse_sbb_html(fetch_html("https://kamuilan.sbb.gov.tr/", timeout=10), fetch_details=True, max_items=25)
     except Exception as e:
         print(f"SBB HTTP uyarı: {e}")
 
-    t_kk = time.perf_counter()
-    if PLAYWRIGHT_AVAILABLE:
+    # --- 3. KARİYER KAPISI + PLAYWRIGHT TARAYICI ---
+    t2 = time.perf_counter()
+    kk_items: List[Dict[str, Any]] = []
+    if PLAYWRIGHT_AVAILABLE and (not sbb_items or not kk_items):
         try:
             with sync_playwright() as p:
                 browser = p.chromium.launch(
@@ -637,9 +727,9 @@ def scrape_sbb_and_kariyer(diag: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], 
 
                 if not sbb_items:
                     try:
-                        page.goto("https://kamuilan.sbb.gov.tr/", wait_until="domcontentloaded", timeout=30000)
-                        page.wait_for_timeout(3500)
-                        sbb_items = parse_sbb_html(page.content(), fetch_details=True, max_items=25)
+                        page.goto("https://kamuilan.sbb.gov.tr/", wait_until="domcontentloaded", timeout=20000)
+                        page.wait_for_timeout(3000)
+                        sbb_items = parse_sbb_html(page.content(), fetch_details=False, max_items=25)
                     except Exception as e:
                         print(f"SBB tarayıcı uyarı: {e}")
 
@@ -653,37 +743,43 @@ def scrape_sbb_and_kariyer(diag: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], 
                         pass
 
                 page.on("response", on_resp)
-                try:
-                    page.goto("https://kariyerkapisi.gov.tr/isealim", wait_until="domcontentloaded", timeout=35000)
+                for kk_url in ("https://kariyerkapisi.gov.tr/isealim", "https://isealimkariyerkapisi.cbiko.gov.tr/"):
+                    if kk_items:
+                        break
                     try:
-                        page.wait_for_load_state("networkidle", timeout=10000)
-                    except Exception:
-                        pass
-                    page.wait_for_timeout(5000)
-                    seen_kk = set()
-                    for payload in captured_json:
-                        for it in parse_kariyer_json(payload):
-                            if it["id"] not in seen_kk:
-                                seen_kk.add(it["id"])
-                                kk_items.append(it)
-                    if not kk_items:
-                        kk_items = parse_kariyer_html(page.content(), page.url, max_items=25)
-                except Exception as e:
-                    print(f"Kariyer Kapısı tarayıcı uyarı: {e}")
+                        page.goto(kk_url, wait_until="domcontentloaded", timeout=25000)
+                        try:
+                            page.wait_for_load_state("networkidle", timeout=8000)
+                        except Exception:
+                            pass
+                        page.wait_for_timeout(4000)
+                        seen_kk = set()
+                        for payload in captured_json:
+                            for it in parse_kariyer_json(payload):
+                                if it["id"] not in seen_kk:
+                                    seen_kk.add(it["id"])
+                                    kk_items.append(it)
+                        if not kk_items:
+                            kk_items = parse_kariyer_html(page.content(), page.url, max_items=25)
+                    except Exception as e:
+                        print(f"Kariyer Kapısı tarayıcı uyarı ({kk_url}): {e}")
 
                 browser.close()
         except Exception as e:
             print(f"Playwright uyarı: {e}")
 
+    if not sbb_items:
+        sbb_items = fallback_web_index_search(
+            "kamuilan", "Kamu İlan (SBB)", "kamuilan.sbb.gov.tr", "personel alımı KPSS memur sözleşmeli"
+        )
     if not kk_items:
-        try:
-            kk_items = parse_kariyer_html(fetch_html("https://kariyerkapisi.gov.tr/isealim", timeout=15), max_items=25)
-        except Exception as e:
-            print(f"Kariyer Kapısı HTTP yedek uyarı: {e}")
+        kk_items = fallback_web_index_search(
+            "kariyer", "Kariyer Kapısı", "kariyerkapisi.gov.tr", "isealim personel alımı KPSS"
+        )
 
-    diag["kamuilan"] = {"count": len(sbb_items), "ms": int((time.perf_counter() - t_sbb) * 1000)}
-    diag["kariyer"] = {"count": len(kk_items), "ms": int((time.perf_counter() - t_kk) * 1000)}
-    return sbb_items, kk_items
+    diag["kamuilan"] = {"count": len(sbb_items), "ms": int((time.perf_counter() - t1) * 1000)}
+    diag["kariyer"] = {"count": len(kk_items), "ms": int((time.perf_counter() - t2) * 1000)}
+    return sbb_items + kk_items + rg_items[:25], diag
 
 
 def merge_with_existing(new_items: List[Dict[str, Any]], output_path: Path = OUTPUT_FILE) -> List[Dict[str, Any]]:
@@ -713,11 +809,9 @@ def merge_with_existing(new_items: List[Dict[str, Any]], output_path: Path = OUT
     return result[:120]
 
 
-def main():
-    diag: Dict[str, Any] = {}
-    rg_items = scrape_resmi_gazete(diag)
-    sbb_items, kk_items = scrape_sbb_and_kariyer(diag)
-    final_items = merge_with_existing(sbb_items + kk_items + rg_items, OUTPUT_FILE)
+def run_scrape() -> Dict[str, Any]:
+    raw_items, diag = scrape_all_sources()
+    final_items = merge_with_existing(raw_items, OUTPUT_FILE)
 
     counts = {
         "all": len(final_items),
@@ -734,7 +828,36 @@ def main():
     }
     OUTPUT_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Güncellendi -> Toplam: {counts['all']} | SBB: {counts['kamuilan']} | Kariyer: {counts['kariyer']} | RG: {counts['resmigazete']}")
+    return payload
+
+
+def start_local_app(port: int = 8080):
+    """Bilgisayarda Türkiye IP'si üzerinden canlı veri çekip tarayıcıda açar."""
+    print("Türkiye bağlantısı üzerinden güncel resmi ilanlar çekiliyor...")
+    run_scrape()
+
+    class AppHandler(http.server.SimpleHTTPRequestHandler):
+        def do_POST(self):
+            if self.path == "/api/refresh":
+                data = run_scrape()
+                body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+            else:
+                self.send_error(404)
+
+    url = f"http://127.0.0.1:{port}/index.html"
+    print(f"\nUygulama hazır: {url}")
+    threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    with socketserver.TCPServer(("127.0.0.1", port), AppHandler) as httpd:
+        httpd.serve_forever()
 
 
 if __name__ == "__main__":
-    main()
+    if "--app" in sys.argv:
+        start_local_app()
+    else:
+        run_scrape()
