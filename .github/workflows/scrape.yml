@@ -32,15 +32,19 @@ jobs:
       - name: Ilanlari cek
         run: python scraper.py
 
-      - name: ilanlar.json dosyasini kaydet
+      - name: ilanlar.json dosyasini cakismasiz kaydet
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          cp ilanlar.json /tmp/ilanlar_new.json
+          git reset --hard HEAD
+          git clean -fd
+          git pull origin main --rebase || true
+          cp /tmp/ilanlar_new.json ilanlar.json
           git add ilanlar.json
           if git diff --staged --quiet; then
             echo "Yeni degisiklik yok."
           else
             git commit -m "Ilanlar guncellendi"
-            git pull --rebase origin main || true
-            git push
+            git push origin main
           fi
