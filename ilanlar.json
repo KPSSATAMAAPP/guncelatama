@@ -1,24 +1,54 @@
 {
-  "updatedAt": "10.12.2026 22:11",
+  "updatedAt": "11.12.2026 12:58",
   "counts": {
-    "all": 0,
+    "all": 1,
     "kamuilan": 0,
     "kariyer": 0,
-    "resmigazete": 0
+    "resmigazete": 1
   },
   "diagnostics": {
     "resmigazete": {
-      "count": 0,
-      "ms": 10402
+      "count": 1,
+      "ms": 3166
     },
     "kamuilan": {
       "count": 0,
-      "ms": 24315
+      "ms": 20790
     },
     "kariyer": {
       "count": 0,
-      "ms": 23099
+      "ms": 19833
     }
   },
-  "items": []
+  "items": [
+    {
+      "id": "resmigazete_1d574a5fe715",
+      "source": "resmigazete",
+      "sourceName": "Resmi Gazete",
+      "title": "–– Cumhurbaşkanlığı Tarafından Yapılan Atamalar Hakkında Kararlar (Karar: 2026/415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427)",
+      "institution": "–– Cumhurbaşkanlığı",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-8.pdf",
+      "publishDate": "11.12.2026",
+      "deadline": "",
+      "detail": "Bu ilan resmi PDF formatındadır. Tüm belge ve özel şartları görmek için orijinal ilanı açabilirsiniz.",
+      "education": [
+        "genel"
+      ],
+      "minKpss": null,
+      "kpssTypes": [],
+      "noKpss": false,
+      "kpssSummary": "İlanda belirtilen KPSS puanı",
+      "certificates": [],
+      "requiresCertificate": false,
+      "driverClasses": [],
+      "requiresDriver": false,
+      "driverSummary": "Ehliyet Şartı Yok",
+      "experienceYears": null,
+      "requiresExperience": false,
+      "experienceSummary": "Tecrübe Şartı Yok",
+      "cities": [
+        "Belirtilmemiş"
+      ]
+    }
+  ]
 }
