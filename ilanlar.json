@@ -1,5 +1,5 @@
 {
-  "updatedAt": "11.12.2026 12:58",
+  "updatedAt": "12.12.2026 06:05",
   "counts": {
     "all": 1,
     "kamuilan": 0,
@@ -9,26 +9,26 @@
   "diagnostics": {
     "resmigazete": {
       "count": 1,
-      "ms": 3166
+      "ms": 12230
     },
     "kamuilan": {
       "count": 0,
-      "ms": 20790
+      "ms": 21256
     },
     "kariyer": {
       "count": 0,
-      "ms": 19833
+      "ms": 20080
     }
   },
   "items": [
     {
-      "id": "resmigazete_1d574a5fe715",
+      "id": "resmigazete_9f14d4143f9d",
       "source": "resmigazete",
       "sourceName": "Resmi Gazete",
-      "title": "–– Cumhurbaşkanlığı Tarafından Yapılan Atamalar Hakkında Kararlar (Karar: 2026/415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427)",
-      "institution": "–– Cumhurbaşkanlığı",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261211-8.pdf",
-      "publishDate": "11.12.2026",
+      "title": "–– Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumuna Ait Boş Kadrolarda Değişiklik Yapılması Hakkında Karar (Karar: 2026/433)",
+      "institution": "–– Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumu",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-1.pdf",
+      "publishDate": "12.12.2026",
       "deadline": "",
       "detail": "Bu ilan resmi PDF formatındadır. Tüm belge ve özel şartları görmek için orijinal ilanı açabilirsiniz.",
       "education": [
