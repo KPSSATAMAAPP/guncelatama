@@ -1,34 +1,63 @@
 {
-  "updatedAt": "23.12.2026 19:15",
+  "updatedAt": "24.12.2026 00:48",
   "counts": {
-    "all": 1,
+    "all": 2,
     "kamuilan": 0,
     "kariyer": 0,
-    "resmigazete": 1
+    "resmigazete": 2
   },
   "diagnostics": {
     "resmigazete": {
-      "count": 0,
-      "ms": 5830
+      "count": 2,
+      "ms": 5921
     },
     "kamuilan": {
       "count": 0,
-      "ms": 20421
+      "ms": 21181
     },
     "kariyer": {
       "count": 0,
-      "ms": 19294
+      "ms": 20073
     }
   },
   "items": [
     {
-      "id": "resmigazete_9f14d4143f9d",
+      "id": "resmigazete_37636454d70c",
       "source": "resmigazete",
       "sourceName": "Resmi Gazete",
-      "title": "–– Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumuna Ait Boş Kadrolarda Değişiklik Yapılması Hakkında Karar (Karar: 2026/433)",
-      "institution": "–– Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurumu",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261212-1.pdf",
-      "publishDate": "12.12.2026",
+      "title": "–– 17/4/2006 Tarihli ve 2006/10344 Sayılı Bakanlar Kurulu Kararı ile Yürürlüğe Konulan Devlet Memurlarına Ödenecek Zam ve Tazminatlara İlişkin Karar ve Eki Cetvellerin 2027 Yılında da Uygulanmaya Devam Edilmesi Hakkında Karar (Karar Sayısı: 12146)",
+      "institution": "–– 17/4/2006 Tarihli ve 2006/10344 Sayılı Bakanlar Kurulu",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-18.pdf",
+      "publishDate": "24.12.2026",
+      "deadline": "",
+      "detail": "Bu ilan resmi PDF formatındadır. Tüm belge ve özel şartları görmek için orijinal ilanı açabilirsiniz.",
+      "education": [
+        "genel"
+      ],
+      "minKpss": null,
+      "kpssTypes": [],
+      "noKpss": false,
+      "kpssSummary": "İlanda belirtilen KPSS puanı",
+      "certificates": [],
+      "requiresCertificate": false,
+      "driverClasses": [],
+      "requiresDriver": false,
+      "driverSummary": "Ehliyet Şartı Yok",
+      "experienceYears": null,
+      "requiresExperience": false,
+      "experienceSummary": "Tecrübe Şartı Yok",
+      "cities": [
+        "Belirtilmemiş"
+      ]
+    },
+    {
+      "id": "resmigazete_62a1f7ec749a",
+      "source": "resmigazete",
+      "sourceName": "Resmi Gazete",
+      "title": "–– Cumhurbaşkanlığı Tarafından Yapılan Atama Hakkında Karar (Karar: 2026/436)",
+      "institution": "–– Cumhurbaşkanlığı",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-10.pdf",
+      "publishDate": "24.12.2026",
       "deadline": "",
       "detail": "Bu ilan resmi PDF formatındadır. Tüm belge ve özel şartları görmek için orijinal ilanı açabilirsiniz.",
       "education": [
