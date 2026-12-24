@@ -1,5 +1,5 @@
 {
-  "updatedAt": "24.12.2026 00:48",
+  "updatedAt": "24.12.2026 05:12",
   "counts": {
     "all": 2,
     "kamuilan": 0,
@@ -9,15 +9,15 @@
   "diagnostics": {
     "resmigazete": {
       "count": 2,
-      "ms": 5921
+      "ms": 4405
     },
     "kamuilan": {
       "count": 0,
-      "ms": 21181
+      "ms": 21413
     },
     "kariyer": {
       "count": 0,
-      "ms": 20073
+      "ms": 20237
     }
   },
   "items": [
