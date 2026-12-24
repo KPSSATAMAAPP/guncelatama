@@ -1,63 +1,34 @@
 {
-  "updatedAt": "24.12.2026 19:59",
+  "updatedAt": "25.12.2026 00:55",
   "counts": {
-    "all": 2,
+    "all": 1,
     "kamuilan": 0,
     "kariyer": 0,
-    "resmigazete": 2
+    "resmigazete": 1
   },
   "diagnostics": {
     "resmigazete": {
-      "count": 2,
-      "ms": 5062
+      "count": 1,
+      "ms": 4526
     },
     "kamuilan": {
       "count": 0,
-      "ms": 20461
+      "ms": 21721
     },
     "kariyer": {
       "count": 0,
-      "ms": 19382
+      "ms": 20548
     }
   },
   "items": [
     {
-      "id": "resmigazete_37636454d70c",
+      "id": "resmigazete_f8e6bab1a4ee",
       "source": "resmigazete",
       "sourceName": "Resmi Gazete",
-      "title": "–– 17/4/2006 Tarihli ve 2006/10344 Sayılı Bakanlar Kurulu Kararı ile Yürürlüğe Konulan Devlet Memurlarına Ödenecek Zam ve Tazminatlara İlişkin Karar ve Eki Cetvellerin 2027 Yılında da Uygulanmaya Devam Edilmesi Hakkında Karar (Karar Sayısı: 12146)",
-      "institution": "–– 17/4/2006 Tarihli ve 2006/10344 Sayılı Bakanlar Kurulu",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-18.pdf",
-      "publishDate": "24.12.2026",
-      "deadline": "",
-      "detail": "Bu ilan resmi PDF formatındadır. Tüm belge ve özel şartları görmek için orijinal ilanı açabilirsiniz.",
-      "education": [
-        "genel"
-      ],
-      "minKpss": null,
-      "kpssTypes": [],
-      "noKpss": false,
-      "kpssSummary": "İlanda belirtilen KPSS puanı",
-      "certificates": [],
-      "requiresCertificate": false,
-      "driverClasses": [],
-      "requiresDriver": false,
-      "driverSummary": "Ehliyet Şartı Yok",
-      "experienceYears": null,
-      "requiresExperience": false,
-      "experienceSummary": "Tecrübe Şartı Yok",
-      "cities": [
-        "Belirtilmemiş"
-      ]
-    },
-    {
-      "id": "resmigazete_62a1f7ec749a",
-      "source": "resmigazete",
-      "sourceName": "Resmi Gazete",
-      "title": "–– Cumhurbaşkanlığı Tarafından Yapılan Atama Hakkında Karar (Karar: 2026/436)",
+      "title": "–– Cumhurbaşkanlığı Tarafından Yapılan Atamalar Hakkında Kararlar (Karar: 2026/440, 441)",
       "institution": "–– Cumhurbaşkanlığı",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261224-10.pdf",
-      "publishDate": "24.12.2026",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-21.pdf",
+      "publishDate": "25.12.2026",
       "deadline": "",
       "detail": "Bu ilan resmi PDF formatındadır. Tüm belge ve özel şartları görmek için orijinal ilanı açabilirsiniz.",
       "education": [
