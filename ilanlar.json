@@ -1,34 +1,34 @@
 {
-  "updatedAt": "25.12.2026 20:01",
+  "updatedAt": "26.12.2026 00:55",
   "counts": {
-    "all": 1,
+    "all": 3,
     "kamuilan": 0,
     "kariyer": 0,
-    "resmigazete": 1
+    "resmigazete": 3
   },
   "diagnostics": {
     "resmigazete": {
-      "count": 0,
-      "ms": 40365
+      "count": 3,
+      "ms": 7436
     },
     "kamuilan": {
       "count": 0,
-      "ms": 40230
+      "ms": 20155
     },
     "kariyer": {
       "count": 0,
-      "ms": 38994
+      "ms": 18570
     }
   },
   "items": [
     {
-      "id": "resmigazete_f8e6bab1a4ee",
+      "id": "resmigazete_b9637295f7d8",
       "source": "resmigazete",
       "sourceName": "Resmi Gazete",
-      "title": "–– Cumhurbaşkanlığı Tarafından Yapılan Atamalar Hakkında Kararlar (Karar: 2026/440, 441)",
+      "title": "–– Cumhurbaşkanlığı Tarafından Yapılan Atama Hakkında Karar (Karar: 2026/442)",
       "institution": "–– Cumhurbaşkanlığı",
-      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-21.pdf",
-      "publishDate": "25.12.2026",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-2.pdf",
+      "publishDate": "26.12.2026",
       "deadline": "",
       "detail": "Bu ilan resmi PDF formatındadır. Tüm belge ve özel şartları görmek için orijinal ilanı açabilirsiniz.",
       "education": [
@@ -40,6 +40,68 @@
       "kpssSummary": "İlanda belirtilen KPSS puanı",
       "certificates": [],
       "requiresCertificate": false,
+      "driverClasses": [],
+      "requiresDriver": false,
+      "driverSummary": "Ehliyet Şartı Yok",
+      "experienceYears": null,
+      "requiresExperience": false,
+      "experienceSummary": "Tecrübe Şartı Yok",
+      "cities": [
+        "Belirtilmemiş"
+      ]
+    },
+    {
+      "id": "resmigazete_97cafc6fc5d1",
+      "source": "resmigazete",
+      "sourceName": "Resmi Gazete",
+      "title": "–– Sayıştay Denetçi Yardımcılığı Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik",
+      "institution": "Resmi Gazete",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-4.htm",
+      "publishDate": "26.12.2026",
+      "deadline": "",
+      "detail": "26 Aralık 2026 CUMARTESİ\nResmî Gazete\nSayı : 33472\nYÖNETMELİK\nSayıştay Başkanlığından:\nSAYIŞTAY\nDENETÇİ YARDIMCILIĞI YÖNETMELİĞİNDE\nDEĞİŞİKLİK\nYAPILMASINA DAİR YÖNETMELİK\nMADDE 1-\n31/3/2017\ntarihli ve 30024 sayılı Resmî Gazete’de yayımlanan\nSayıştay Denetçi Yardımcılığı Yönetmeliğinin 12\nnci\nmaddesi aşağıdaki şekilde değiştirilmiştir.\n“MADDE 12- (1) Denetçi yardımcısı adayları ile\ndenetçi yardımcılarının mesleki eğitim ve stajında ana hedefler şunlardır:\na) Denetimin temel kavramlarını, Türk denetim\nsistemini, Sayıştay denetimini ve yargısını öğretmek ve denetim kültürünü\nkazandırmak.\nb) Denetim görevinin uluslararası standartlara ve\nmesleki kalite gereklerine uygun biçimde yerine getirilmesi için gerekli\nbilgi, beceri ve mesleki tutumları kazandırmak.\nc) Kamu mali yönetiminin işleyişi ve denetimine\nilişkin mevzuatı öğretmek.\nç) Analitik düşünme ve problem çözme\nyetkinliklerini geliştirmek.\nd) Veri okuryazarlığı, veri analizi ve veri\nanalitiği araçlarını denetim süreçlerinde kullanma yetkinliği kazandırmak.\ne) Yapay zekâ ve yeni teknolojileri etik, güvenli\nve sorumlu biçimde kullanma ve bu teknolojilerden kaynaklanan denetim\nrisklerini değerlendirme yetkinliği kazandırmak.\nf) Sözlü ve yazılı iletişim ile denetim ve\nraporlama becerilerini geliştirmek.\ng) Yabancı dil bilgisini geliştirmek ve\nuluslararası alanda mesleki gelişmeleri takip etme yetkinliğini kazandırmak.\nğ) Mesleğin gerektirdiği etik değerleri, çalışma\ndisiplinini ve ekip çalışması kültürünü kazandırmak.\nh) Sürekli öğrenme ve mesleki gelişim anlayışını\nyerleştirmek.”\nMADDE 2-\nAynı Yönetmeliğin 14 üncü maddesi aşağıdaki\nşekilde değiştirilmiştir.\n“MADDE 14- (1) Mesleki eğitimde aşağıdaki dersler\nokutulur:\na) Sayıştay mevzuatı.\nb) Kamu mali yönetimi.\nc) Muhasebe ve mali tablolar analizi.\nç) Denetim metot ve teknikleri.\nd) Uluslararası denetim standartları.\ne) Veri analiz teknikleri.\nf) Bilgi teknolojileri ve denetimi.\ng) Hukuk\nmetodolojisi\n.\nğ) İhale ve\nhakediş\nmevzuatı.\nh) Kamu personel rejimi.\nı) Gelir mevzuatı.\ni) Anayasa hukuku.\nj) İdare hukuku.\nk) Yabancı dil.\n(2) Yabancı dil dersi Başkanlıkça verilebileceği\ngibi, yükseköğretim kurumlarına da verdirilebilir. Okutulacak yabancı\ndiller Başkanlıkça belirlenir.\n(3) Başkanlıkça gerekli görülen konular ders veya\nseminer olarak verilir.”\nMADDE 3-\nAynı Yönetmeliğin 15 inci maddesine ikinci\nfıkrasından sonra gelmek üzere aşağıdaki fıkra eklenmiş ve diğer fıkra buna\ngöre teselsül ettirilmiştir.\n“(3) Mesleki eğitim, eğitim programının niteliği,\nöğrenme hedefleri ve hizmet gerekleri dikkate alınarak yüz yüze eğitim,\nuzaktan eğitim veya karma eğitim yöntemlerinden biri ya da birkaçı birlikte\nkullanılmak suretiyle yürütülebilir.”\nMADDE 4-\nAynı Yönetmeliğin 16\nncı\nmaddesine ikinci fıkrasından sonra gelmek üzere aşağıdaki fıkra eklenmiş ve\ndiğer fıkra buna göre teselsül ettirilmiştir.\n“(3) Yabancı dil eğitiminin\nbaşlayacağı tarih itibarıyla Yabancı Dil Bilgisi Seviye Tespit Sınavından\nen az (C) düzeyinde veya denkliği Ölçme, Seçme ve Yerleştirme Merkezi\ntarafından kabul edilen sınavlardan denk puana sahip olduğunu ilgili\nmevzuatına göre geçerliliği olan belge ile ibraz eden denetçi yardımcısı adayları\nve denetçi yardımcıları, yabancı dil dersinden muaftır.”\nMADDE 5-\nAynı Yönetmeliğin 17\nnci\nmaddesinin birinci fıkrası aşağıdaki şekilde değiştirilmiş, aynı maddeye\nbirinci fıkrasından sonra gelmek üzere aşağıdaki fıkralar eklenmiş ve diğer\nfıkra buna göre teselsül ettirilmiştir.\n“(1) Mesleki eğitim ve stajı tamamlayan denetçi\nyardımcıları; her bir dersten yazılı sınava, mesleki eğitim ve staj\nkapsamında gerçekleştirilen faaliyetlerden yazılı uygulama sınavına\ngirerler.”\n“(2) Yabancı dil dersi sınavı Başkanlıkça\nyükseköğretim kurumlarına da yaptırılabilir.\n(3) Yabancı dil yeterlik sınav tarihi itibarıyla\nYabancı Dil Bilgisi Seviye Tespit Sınavından en az (C) düzeyinde veya\ndenkliği Ölçme, Seçme ve Yerleştirme Merkezi tarafından kabul edilen\nsınavlardan geçerliliği devam eden denk puana sahip denetçi yardımcıları,\nyabancı dil sınavından muaftır.\n(4) Yazılı sınavlar kâğıt ortamında veya elektronik\nortamda yapılabilir.”\nMADDE 6-\nAynı Yönetmeliğin 18 inci maddesine aşağıdaki fıkra\neklenmiştir.\n“(5) Yabancı dil dersi yeterlik sınavının\nyükseköğretim kurumuna yaptırılması halinde, ilgili yükseköğretim kurumu\ntarafından yazılı sınav sonuçları liste halinde Başkanlığa verilir. Yabancı\ndil dersi yeterlik sınavından muaf denetçi yardımcıları, bu Yönetmelikte\nbelirtilen sınavlardan alınan puanların belgelerini Başkanlığa teslim\nederler.”\nMADDE 7-\nAynı Yönetmeliğin 19 uncu maddesinin ikinci\nfıkrası aşağıdaki şekilde değiştirilmiştir.\n“(2) Yeterlik sınavı neticesinde alınan ders\nnotları ile yabancı dil notları 20\nnci\nmaddeye\ngöre belirlenerek başarı durumu Başkanlıkça ilgililere duyurulur.”\nMADDE 8-\nAynı Yönetmeliğin 20\nnci\nmaddesi aşağıdaki şekilde değiştirilmiştir.\n“MADDE 20- (1) Yeterlik sınavında değerlendirme 100\ntam not esas alınmak suretiyle yapılır. Yeterlik sınavında başarılı\nsayılabilmek için yazılı sınavlarda; yabancı dil dışında her bir sınavdan\nalınan notun en az 60 ve tüm sınavlardan alınan notların aritmetik\nortalamasının en az 70 olması gerekir. Yabancı dil dersinden başarılı\nsayılmak için sınav notunun en az 70 olması gerekir. Yabancı dil notu\nyeterlikte ortalama puanın hesabına\ndahil\nedilmez.\n(2) Yeterlik sınavı sonunda;\na) Başarılı sayılmak için gerekli 70 not\nortalamasını tutturdukları halde en çok iki sınavdan 60’tan aşağı not\nalanlar, başarısız oldukları derslerden,\nb) Başarılı sayılmak için ger",
+      "education": [
+        "genel"
+      ],
+      "minKpss": null,
+      "kpssTypes": [],
+      "noKpss": false,
+      "kpssSummary": "İlanda belirtilen KPSS puanı",
+      "certificates": [
+        "YDS / YÖKDİL"
+      ],
+      "requiresCertificate": true,
+      "driverClasses": [],
+      "requiresDriver": false,
+      "driverSummary": "Ehliyet Şartı Yok",
+      "experienceYears": null,
+      "requiresExperience": false,
+      "experienceSummary": "Tecrübe Şartı Yok",
+      "cities": [
+        "Belirtilmemiş"
+      ]
+    },
+    {
+      "id": "resmigazete_e352eb495064",
+      "source": "resmigazete",
+      "sourceName": "Resmi Gazete",
+      "title": "–– İçme Suyu Arıtma Tesislerini İşletecek Personelin Eğitimi ve Sertifikalandırılmasına İlişkin Tebliğ",
+      "institution": "Resmi Gazete",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261226-9.htm",
+      "publishDate": "26.12.2026",
+      "deadline": "",
+      "detail": "26 Aralık 2026 CUMARTESİ\nResmî Gazete\nSayı : 33472\nTEBLİĞ\nTarım ve Orman Bakanlığından:\nİÇME SUYU\nARITMA TESİSLERİNİ İŞLETECEK PERSONELİN EĞİTİMİ VE\nSERTİFİKALANDIRILMASINA İLİŞKİN TEBLİĞ\nBİRİNCİ BÖLÜM\nBaşlangıç\nHükümleri\nAmaç\nMADDE 1-\n(1) Bu Tebliğin amacı; içme suyu arıtma tesislerini\nve dezenfeksiyon ünitelerini işletecek personelin eğitimlerinin temin\nedilmesi ile içme suyu arıtma tesislerini işletecek personelin\nsertifikalandırılmasına ilişkin usul ve esasları düzenlemektir.\nKapsam\nMADDE 2-\n(1) Bu Tebliğ; büyükşehir belediyeleri su ve\nkanalizasyon idareleri, belediyeler ve il özel idareleri bünyesinde\nfaaliyet gösteren içme suyu arıtma tesisleri ve dezenfeksiyon ünitelerinde\ngörev yapan tesis işletme personelini kapsar.\nDayanak\nMADDE 3-\n(1) Bu Tebliğ; 1 sayılı Cumhurbaşkanlığı Teşkilatı\nHakkında Cumhurbaşkanlığı Kararnamesinin 421 inci maddesinin birinci\nfıkrasının (e) bendi ile 6/7/2019 tarihli ve 30823 sayılı Resmî Gazete’de\nyayımlanan İçme Suyu Temin Edilen Suların Kalitesi ve Arıtılması Hakkında\nYönetmeliğin 8 inci maddesinin ikinci fıkrasına dayanılarak hazırlanmıştır.\nTanımlar\nMADDE 4-\n(1) Bu Tebliğde geçen;\na) A1 sınıfı tesis: İçme Suyu Temin Edilen Suların\nKalitesi ve Arıtılması Hakkında Yönetmelikte belirtilen A1 arıtma sınıfına\ntekabül eden, basit fiziksel arıtma ve dezenfeksiyon proseslerini içeren\ntesisleri,\nb) A2 sınıfı tesis: İçme Suyu Temin Edilen Suların\nKalitesi ve Arıtılması Hakkında Yönetmelikte belirtilen A2 arıtma sınıfına\ntekabül eden, fiziksel arıtma, kimyasal arıtma ve dezenfeksiyon\nproseslerini içeren tesisleri,\nc) A3 sınıfı tesis: İçme Suyu Temin Edilen Suların\nKalitesi ve Arıtılması Hakkında Yönetmelikte belirtilen A3 arıtma sınıfına\ntekabül eden, fiziksel arıtma, kimyasal arıtma, ileri arıtma ve\ndezenfeksiyon proseslerini içeren tesisleri,\nç) Bakanlık: Tarım ve Orman Bakanlığını,\nd) Dezenfeksiyon ünitesi: Herhangi bir içme suyu\narıtma tesisinden bağımsız olarak, mikroorganizmaların fiziksel veya\nkimyasal yöntemlerle yok edilmesi ya da etkisiz hâle getirilmesi işleminin\nyapıldığı üniteyi,\ne) İdare: Su ve kanalizasyon idareleri genel\nmüdürlüklerini, belediyeleri ve il özel idarelerini,\nf) Tesis işletme personeli: İdare tarafından içme\nsuyu arıtma tesislerini işletmek üzere görevlendirilen personeli,\ng) Tesis işletme sertifikası: Bu Tebliğde yer alan\ngereksinimleri başarı ile tamamlayan tesis işletme personeline verilecek\nbelgeyi,\nifade eder.\nİKİNCİ BÖLÜM\nİçme Suyu Arıtma Tesislerinde ve Dezenfeksiyon\nÜnitelerinde Çalışanların\nEğitimi ile Sertifikalandırılması\nİçme suyu\narıtma tesisi ve dezenfeksiyon ünitesi personelinin eğitim esasları\nMADDE 5-\n(1) İçme suyu arıtma tesisi/dezenfeksiyon ünitesi\neğitimleri, Bakanlık tarafından yılda en az bir kere düzenlenir veya\ndüzenletilir.\n(2) Eğitim süreçlerine ilişkin tüm ilan, katılım ve\nilerleme bilgileri Bakanlık dijital bilgi sistemi üzerinden yürütülür.\n(3) Eğitim teorik ve uygulamalı olmak üzere iki\naşamada gerçekleştirilir.\n(4) Tesis işletme sertifikasını alacak personelin\narıtma sınıfına göre Ek-2’de yer alan teorik eğitimler ile 6 ncı maddede\nyer alan uygulamalı eğitimleri başarı ile tamamlaması zorunludur.\n(5) Başvuruların alınması, değerlendirilmesi,\neğitimlerin gerçekleştirilmesi ve belgelendirme işlemlerine ilişkin takvim\nBakanlık tarafından belirlenir ve ilan edilir.\nTeorik ve\nuygulamalı eğitim programları\nMADDE 6-\n(1) Teorik eğitim programı, Ek-2’de yer alan\nmodülleri kapsayacak şekilde Bakanlıkça hazırlanır.\n(2) Teorik eğitim programlarını tamamlayanlara\nBakanlık tarafından her bir arıtma sınıfı eğitim programı için ayrı ayrı\nİçme Suyu Arıtma Tesisleri Teorik Eğitim Katılım Belgesi düzenlenir.\n(3) Dezenfeksiyon ünitesi personeline, Ek-2’de yer\nalan eğitim modüllerinden 1 inci, 12 nci ve 15 inci modüller teorik ve\nuygulamalı olarak verilir. Eğitimi tamamlayanlara Dezenfeksiyon Ünitesi\nEğitim Katılım Belgesi verilir.\n(4) İçme Suyu Arıtma Tesisleri Teorik Eğitim\nKatılım Belgesine sahip olanlar, belge türüne uygun uygulamalı eğitimlere\nkatılmaya hak kazanır.\n(5) Uygulamalı eğitimler; Bakanlık ve ilgili\nidareler arasında yapılacak protokol çerçevesinde, personelin teorik eğitim\nkatılım belgesi sınıfına uygun içme suyu arıtma tesislerinde\ngerçekleştirilir.\n(6) Uygulamalı eğitimler; ilgili arıtma sınıfı\ntesis işletme sertifikasına sahip kişilerce veya üniversitelerde görev\nyapan ve Ek-2’de belirtilen konularda uzmanlığı bulunan öğretim elemanları tarafından\nuzmanlık alanları kapsamında verilir.\n(7) Uygulamalı eğitimler; gözlem, kontrollü\nuygulama ve proses tanıtımı esasına göre yürütülür. Eğitime katılan\nkişiler, uygulamalı eğitim süresince eğitim amacı dışında tesis işletme\nfaaliyetlerinde görevlendirilemez.\n(8) Bu Tebliğ kapsamında yürütülen eğitim ve\nsertifikalandırma işlemleri, ilgili idarelerin içme suyu arıtma tesislerinin\nve dezenfeksiyon ünitelerinin işletilmesine ilişkin mevcut görev, yetki ve\nsorumluluklarını etkilemez.\n(9) Uygulamalı eğitimlerin gerçekleştirilmesinde iş\nsağlığı ve güvenliğine ilişkin ilgili mevzuat hükümlerine uyulur. Eğitime\nkatılan kişiler, uygulama süresince tesis işletme talimatları ile iş\nsağlığı ve güvenliği kurallarına uymakla yükümlüdür.\n(10) Uygulamalı eğitime katılacak kişilerden;\nuygulamalı eğitimin kapsamı, çalışma usulü, iş sağlığı ve güvenliği\nkurallarına uyum ile tarafların sorumluluklarına dair taahhütname ve iş\nsağlığı ve güvenliğine ilişkin bilgilendirme formu alınır.\n(11) Uygulamalı eğitimi tamamlayanlara Bakanlıkça\nİçme Suyu Arıtma Tesisleri Uygulamalı Eğitim Katılım Belges",
+      "education": [
+        "genel"
+      ],
+      "minKpss": null,
+      "kpssTypes": [],
+      "noKpss": false,
+      "kpssSummary": "İlanda belirtilen KPSS puanı",
+      "certificates": [
+        "İş Sağlığı ve Güvenliği (İSG)"
+      ],
+      "requiresCertificate": true,
       "driverClasses": [],
       "requiresDriver": false,
       "driverSummary": "Ehliyet Şartı Yok",
